@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Eliminar Empleado</title>
+    <link href="/css/app.css" rel="stylesheet">
+</head>
+<body>
+<div class="wrapper">
+    <div class="main">
+        <main class="content">
+            <div class="container-fluid p-4">
+                <h1 class="h3 mb-3">Eliminar Empleado</h1>
+                <form th:action="@{/empleados/eliminar}" th:object="${empleado}" method="post">
+                    <input th:field="*{id}" type="hidden">
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" th:field="*{nombre}" class="form-control" placeholder="Nombre" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Puesto</label>
+                        <input type="text" th:field="*{puesto}" class="form-control" placeholder="Puesto" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Salario</label>
+                        <input type="number" th:field="*{salario}" class="form-control" placeholder="Salario" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha de Contratación</label>
+                        <input type="date" th:field="*{fechaContratacion}" class="form-control" readonly />
+                    </div>
+
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                    <a th:href="@{/empleados}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
